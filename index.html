@@ -1,0 +1,261 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Taskora - Smart Task Management Application">
+
+    <title>Taskora - Smart Task Manager</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app-layout">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="brand">
+                <h1>Taskora<span>.</span></h1>
+                <p>Smart Task Manager</p>
+            </div>
+
+            <nav class="sidebar-nav">
+                <p class="nav-heading">MENU</p>
+
+                <a href="#dashboard" class="nav-link active">
+                    <span>▦</span> Dashboard
+                </a>
+
+                <a href="#task-section" class="nav-link">
+                    <span>☑</span> My Tasks
+                </a>
+
+                <a href="#task-form" class="nav-link">
+                    <span>＋</span> Add New Task
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <p>Stay organized.</p>
+                <span>Make every day count!</span>
+            </div>
+
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="main-content" id="dashboard">
+
+            <!-- Top Header -->
+            <header class="topbar">
+                <div>
+                    <h2>My Dashboard</h2>
+                    <p>Welcome back! Let's organize your day.</p>
+                </div>
+
+                <div class="profile">
+                    <div class="profile-avatar">A</div>
+                    <span>My Workspace</span>
+                </div>
+            </header>
+
+
+<!-- Keyboard Shortcuts -->
+<section class="shortcuts-section">
+    <div class="section-heading">
+        <div>
+            <h2>Keyboard Shortcuts</h2>
+            <p>Use these keys to work faster.</p>
+        </div>
+    </div>
+
+    <div class="shortcuts-list">
+        <div class="shortcut-item">
+            <span>Add New Task</span>
+            <kbd>N</kbd>
+        </div>
+
+        <div class="shortcut-item">
+            <span>Focus Search</span>
+            <kbd>/</kbd>
+        </div>
+
+        <div class="shortcut-item">
+            <span>Clear Search</span>
+            <kbd>Esc</kbd>
+        </div>
+
+        <div class="shortcut-item">
+    <span>Undo Last Action</span>
+    <kbd>Ctrl + Z</kbd>
+</div>
+
+<div class="shortcut-item">
+    <span>Redo Last Action</span>
+    <kbd>Ctrl + Y</kbd>
+</div>
+    </div>
+</section>
+
+
+            <!-- Statistics -->
+            <section class="stats-grid">
+
+                <article class="stat-card">
+                    <div class="stat-icon purple">▦</div>
+                    <p>Total Tasks</p>
+                    <h3 id="totalTasks">0</h3>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon orange">◷</div>
+                    <p>Pending Tasks</p>
+                    <h3 id="pendingTasks">0</h3>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon green">✓</div>
+                    <p>Completed Tasks</p>
+                    <h3 id="completedTasks">0</h3>
+                </article>
+
+            </section>
+
+
+            <!-- Add Task Form -->
+            <section class="task-form-section" id="task-form">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Create New Task</h2>
+                        <p>Add something you want to accomplish.</p>
+                    </div>
+                </div>
+
+                <form id="taskForm">
+
+                    <div class="form-group">
+                        <label for="taskTitle">Task Title</label>
+
+                        <input
+                            type="text"
+                            id="taskTitle"
+                            placeholder="What needs to be done?"
+                            required
+                            maxlength="100"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="taskDescription">Description</label>
+
+                        <textarea
+                            id="taskDescription"
+                            placeholder="Add task details..."
+                            rows="3"
+                        ></textarea>
+                    </div>
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+                            <label for="taskPriority">Priority</label>
+
+                            <select id="taskPriority">
+                                <option value="low">Low</option>
+                                <option value="medium" selected>Medium</option>
+                                <option value="high">High</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="taskDate">Due Date</label>
+
+                            <input type="date" id="taskDate">
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="primary-btn">
+                        + Add Task
+                    </button>
+
+                </form>
+
+            </section>
+
+
+            <!-- Task List -->
+            <section class="task-section" id="task-section">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>My Tasks</h2>
+                        <p>Manage your daily activities.</p>
+                    </div>
+                </div>
+
+
+
+<!-- Search and Filters -->
+<div class="task-toolbar">
+
+    <input
+        type="search"
+        id="searchInput"
+        placeholder="Search tasks..."
+    >
+
+    <select id="filterSelect">
+        <option value="all">All Tasks</option>
+        <option value="pending">Pending</option>
+        <option value="completed">Completed</option>
+    </select>
+
+    <select id="sortSelect">
+        <option value="manual">Manual Order</option>
+        <option value="newest">Newest First</option>
+        <option value="oldest">Oldest First</option>
+        <option value="priority">Priority</option>
+        <option value="alphabetical">Alphabetical</option>
+    </select>
+
+    <div class="history-buttons">
+        <button type="button" id="undoBtn">↶ Undo</button>
+        <button type="button" id="redoBtn">↷ Redo</button>
+    </div>
+
+</div>
+
+
+
+
+                <!-- Task Cards -->
+                <div class="task-list" id="taskList">
+
+                    <div class="empty-state" id="emptyState">
+                        <div class="empty-icon">✓</div>
+                        <h3>No tasks yet!</h3>
+                        <p>Create your first task to get started.</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+
+</body>
+</html>
+
+
+
